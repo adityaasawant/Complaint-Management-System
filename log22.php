@@ -19,9 +19,11 @@ echo "Connected successfully to database log22";
 $email = $_POST['Email1'];
 $password = $_POST['password1'];
 
-$sqlquery = " select username from admintable where username = '$email' && apassword = '$password'";
+$stmt = mysqli_prepare($conn, "select username from admintable where username = ? && apassword = ?");
+mysqli_stmt_bind_param($stmt, "ss", $email, $password);
+mysqli_stmt_execute($stmt);
 
-$result = mysqli_query($conn, $sqlquery);
+$result = mysqli_stmt_get_result($stmt);
 
 $num = mysqli_num_rows($result);
 
